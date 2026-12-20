@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set up Multichat</title>
+  <meta name="description" content="How to connect Multichat to Twitch, YouTube, Kick, Rumble and OBS.">
+  <meta property="og:title" content="Set up Multichat">
+  <meta property="og:description" content="How to connect Multichat to Twitch, YouTube, Kick, Rumble and OBS.">
+  <meta property="og:image" content="https://povy-code.github.io/multichat/img/logo.png">
+  <link rel="canonical" href="https://povy-code.github.io/multichat/setup.html">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="wrap top">
+    <a class="name" href="./"><img src="img/logo.png" width="38" height="38" alt="">Multichat</a>
+    <nav>
+      <a href="setup.html" aria-current="page">Setup</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://github.com/POVY-code/multichat/releases">Versions</a>
+    </nav>
+  </header>
+<main class="doc"><h1>Set up Multichat</h1>
+<p>You do this once. Allow about 30 minutes for everything, or 5 if you only want
+Kick chat. Connect only the platforms you use. Button names on Twitch and Google
+change now and then, so yours may differ a little.</p>
+<h2 id="install">1. Install</h2>
+<ol>
+<li><a href="https://github.com/POVY-code/multichat/releases/latest/download/Multichat-Setup.exe">Download Multichat</a> and open the file.</li>
+<li>Windows may say &quot;Windows protected your PC&quot; because the app is not signed.
+Click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+<li>The Multichat window opens. Sign-ins are on the <strong>Connections</strong> page in the
+left bar.</li>
+</ol>
+<h2 id="kick">2. Kick (no keys needed)</h2>
+<ol>
+<li>Under <strong>Kick</strong>, type your channel name.</li>
+<li>Click <strong>Save and connect</strong>. It should say <strong>Connected</strong> within a few seconds.</li>
+</ol>
+<h2 id="twitch">3. Twitch</h2>
+<ol>
+<li>On twitch.tv, turn on two-factor authentication
+(Settings → Security and Privacy). Twitch requires it for the next step.</li>
+<li>Go to <a href="https://dev.twitch.tv/console">https://dev.twitch.tv/console</a> and log in.</li>
+<li>Open <strong>Applications</strong> → <strong>Register Your Application</strong>.</li>
+<li>Fill in:<ul>
+<li><strong>Name:</strong> something unique, for example <code>yourname-multichat</code></li>
+<li><strong>OAuth Redirect URLs:</strong> <code>https://localhost</code> (Twitch rejects <code>http://</code>). Remove any empty extra row.</li>
+<li><strong>Category:</strong> Application Integration</li>
+<li><strong>Client Type:</strong> <strong>Public</strong></li>
+</ul>
+</li>
+<li>Click <strong>Create</strong>, then <strong>Manage</strong> next to your app, and copy the <strong>Client ID</strong>.
+You do not need a secret.</li>
+<li>In Multichat, paste it under <strong>Twitch</strong> and click <strong>Sign in with Twitch</strong>.</li>
+<li>Approve in the browser. The status changes to <strong>Connected</strong>.</li>
+</ol>
+<p>Twitch signs you out if you do not open Multichat for 30 days.</p>
+<h2 id="youtube">4. YouTube</h2>
+<p>Use the Google account that owns your channel.</p>
+<ol>
+<li>Go to <a href="https://console.cloud.google.com">https://console.cloud.google.com</a> and create a new project
+called <code>multichat</code>. Keep it selected.</li>
+<li>In the search bar type <strong>YouTube Data API v3</strong>, open it, click <strong>Enable</strong>.</li>
+<li>Menu → <strong>Google Auth platform</strong> → <strong>Get Started</strong>:<ul>
+<li>App name <code>Multichat</code>, your email as support email → <strong>Next</strong> (leave the logo empty)</li>
+<li>Audience: <strong>External</strong> → <strong>Next</strong></li>
+<li>Your email as contact → <strong>Next</strong>, agree to the policy → <strong>Create</strong></li>
+</ul>
+</li>
+<li>Google will not let you publish until the app has a home page and a
+privacy policy link, so make two small public pages first (free):<ol>
+<li>On github.com create a <strong>public</strong> repository called <code>multichat</code>.</li>
+<li>Add a file <code>index.md</code> with a short description of the app, and a file
+<code>privacy.md</code> saying the app runs only on your computer, collects and
+shares nothing, and giving your GitHub profile as the contact.</li>
+<li>In the repository go to <strong>Settings → Pages</strong>, choose <strong>Deploy from a
+branch</strong>, branch <code>main</code>, folder <code>/ (root)</code>, and <strong>Save</strong>. After a minute
+the pages are at <code>https://YOURNAME.github.io/multichat/</code> and
+<code>https://YOURNAME.github.io/multichat/privacy.html</code>.</li>
+</ol>
+</li>
+<li>In Google, open <strong>Branding</strong> and fill in:<ul>
+<li><strong>Application home page:</strong> <code>https://YOURNAME.github.io/multichat/</code></li>
+<li><strong>Application privacy policy link:</strong> <code>https://YOURNAME.github.io/multichat/privacy.html</code></li>
+<li><strong>Authorized domains:</strong> click <strong>Add domain</strong> and type <code>YOURNAME.github.io</code></li>
+<li>Click <strong>Save</strong>.</li>
+</ul>
+</li>
+<li>Open <strong>Audience</strong>, click <strong>Publish app</strong>, then <strong>Confirm</strong>. The status must
+read <strong>In production</strong>. If you skip this, Google signs you out every 7 days.</li>
+<li>Open <strong>Clients</strong> → <strong>Create client</strong> → type <strong>Desktop app</strong> → <strong>Create</strong>.</li>
+<li>Copy the <strong>Client ID</strong> and <strong>Client secret</strong> right away. Google shows the
+secret only this once. Do not close the box until both are pasted.</li>
+<li>In Multichat, paste both under <strong>YouTube</strong> and click <strong>Sign in with Google</strong>.
+A new client can take 5 minutes or more to start working; if sign-in fails
+at first, wait and try again.</li>
+<li>Google warns that the app is not verified. It is your own app. Click
+<strong>Advanced</strong>, then <strong>Go to Multichat (unsafe)</strong>, then allow access.</li>
+</ol>
+<p>YouTube shows <strong>Waiting for stream</strong> until you are live. It checks every
+30 seconds at first, then every 2 minutes. Click <strong>Check now</strong> to skip the wait.</p>
+<h2 id="rumble">Rumble (optional)</h2>
+<ol>
+<li>On rumble.com open <strong>Account → Live Stream API</strong> and create an address.</li>
+<li>In Multichat, paste it under <strong>Rumble</strong> on <strong>Connections</strong> and click <strong>Save and connect</strong>.
+The address holds a private key, so do not share it.</li>
+</ol>
+<p>Rumble lets apps read chat, not write it.</p>
+<h2 id="put-the-chat-in-obs">5. Put the chat in OBS</h2>
+<ol>
+<li>In Multichat click <strong>Copy OBS panel address</strong>.</li>
+<li>In OBS: <strong>Docks</strong> → <strong>Custom Browser Docks</strong>.</li>
+<li>Dock Name <code>Multichat</code>, paste the address into URL, click <strong>Apply</strong>.</li>
+<li>Drag the new panel to your left monitor.</li>
+</ol>
+<p>OBS and Multichat can be started in either order.</p>
+<h3>Chat over your game</h3>
+<p>Only you see this one. On <strong>OBS Docks</strong> → <strong>Chat over your game</strong>, turn on <strong>Show chat
+over my game</strong>. Press <strong>Move it</strong>, drag the purple frame to its place, then press
+<strong>Done moving</strong>. Clicks go through it to the game.</p>
+<ul>
+<li><strong>Ctrl+Shift+F9</strong> shows or hides it and <strong>Ctrl+Shift+F10</strong> moves it. Multichat tells you
+if another program already uses a shortcut.</li>
+<li>The size changes while you drag a slider; a sample line shows when nobody is talking.</li>
+<li>It uses the font from <strong>Chat look</strong>, which lists every font on this PC.</li>
+<li>Run the game in borderless or windowed mode. Exclusive fullscreen can cover it.</li>
+<li>It is kept out of OBS and screenshots. Check your OBS preview once before you go live.</li>
+<li>Names and commands you hide from the viewer overlay are hidden here too.</li>
+</ul>
+<h2 id="alerts">6. Alerts</h2>
+<p>Alerts are shown twice: as a highlighted line in the OBS chat panel, and as a
+pop-up on your stream.</p>
+<ol>
+<li>In Multichat, open <strong>Alerts</strong> and click <strong>Copy alert address for OBS</strong>.</li>
+<li>In OBS, in your scene: <strong>Sources</strong> → <strong>+</strong> → <strong>Browser</strong>. Paste the address
+into URL, set Width <code>1920</code> and Height <code>1080</code>, tick <strong>Control audio via OBS</strong>,
+click <strong>OK</strong>.</li>
+<li>Use the <strong>Test alerts</strong> buttons in Multichat. Each one makes a line in the
+panel and a pop-up on the stream. Untick <strong>Play a sound with alerts</strong> to
+silence the tone (it applies at once).</li>
+</ol>
+<p>Real alerts: Twitch follows, subs, gifted subs, bits and raids, and YouTube
+Super Chats, Super Stickers, memberships and gifted memberships, show up by themselves. The Twitch
+card says <strong>Alerts Ready</strong> when Twitch has accepted all of them; otherwise it
+names the ones Twitch refused. Kick subs, gifted subs, hosts and Kicks also show
+by themselves.</p>
+<h3>Your own GIFs</h3>
+<ol>
+<li>On <strong>Alerts</strong> click <strong>Open GIF folder</strong>.</li>
+<li>There is one folder per alert type (<code>follow</code>, <code>sub</code>, <code>raid</code>, <code>super_chat</code> and so
+on) and one called <code>any</code>.</li>
+<li>Drop GIFs (or PNG, JPG, WebP, MP4, WebM) into them. Each alert shows a random one from
+its folder, or from <code>any</code> if that folder is empty. No restart needed.</li>
+</ol>
+<p>The preview inside Multichat shows the same GIF as the stream.</p>
+<p>No GIFs yet? <strong>Alerts</strong> → <strong>GIF prompt generator</strong> writes a prompt to paste into an
+AI picture or video maker. Pick the alert, a mood (funny, angry, sad…), a style and your character, then click
+<strong>Write a prompt</strong>; <strong>Another idea</strong> gives up to 12 versions per alert, and
+<strong>New prompt</strong> clears the form. Start a new chat in Gemini for each prompt, because it
+remembers the last one. Describe your
+character in detail. The prompts are planned for Gemini, which makes wide GIFs of
+about 3 seconds. MP4 and WebM videos work too.</p>
+<p>GIFs cannot have sound. For an alert with its own sound, set <strong>Sound</strong> to <strong>With sound
+effects</strong> and pick a <strong>Video length</strong> (3 to 15 seconds), have your AI maker create a video, and put the MP4 in the folder. It replaces
+the alert tone, plays to its end, up to 16 seconds, and is silent when <strong>Play a sound with
+alerts</strong> is off.</p>
+<h3>Read aloud</h3>
+<p>On <strong>Alerts</strong> → <strong>Read aloud</strong>, pick one voice for alerts and one for chat; <strong>Hear it</strong>
+plays each. The voices (Kokoro) run on this PC and send nothing anywhere. They use about
+500 MB of memory while in use, or 1 GB if you mix an American and a British voice, and give
+it back after ten quiet minutes.</p>
+<p><strong>Viewers hear alerts read out</strong> plays the alerts voice through the alert Browser Source, so
+<strong>Control audio via OBS</strong> must be ticked. Viewers never hear chat. Follows are left out unless
+you turn them on, and a name with a word from <strong>Names to hide</strong> is read as &quot;Someone&quot;.</p>
+<p>The voice files are not in the installer, so read aloud stays off until you add them:</p>
+<ol>
+<li>Download <a href="https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_0.tar.bz2">kokoro-multi-lang-v1_0.tar.bz2</a>.</li>
+<li>Press Windows+R, type <code>%APPDATA%\multichat</code> and press Enter. Make a folder there called <code>voices</code>.</li>
+<li>Unpack the download into it, so you have <code>voices\kokoro-multi-lang-v1_0\model.onnx</code>.</li>
+<li>Restart Multichat.</li>
+</ol>
+<h3>Green-screen and transparent pictures</h3>
+<ol>
+<li>On <strong>Alerts</strong> turn on <strong>Float the picture above the text</strong>. Without it, removing
+the green cuts a hole in the dark alert card.</li>
+<li>Green screen only: in OBS right-click the alert Browser Source → <strong>Filters</strong> →
+<strong>Effect Filters</strong> <strong>+</strong> → <strong>Chroma Key</strong>. Set <strong>Key Colour Type</strong> to the colour
+named under the prompt, and lower <strong>Similarity</strong> if parts of the character vanish.</li>
+<li>One filter covers every alert, so use the same screen colour for all pictures.</li>
+</ol>
+<h2 id="start-with-obs">7. Start with OBS</h2>
+<p>Do this once, in the installed Multichat (not a test run).</p>
+<ol>
+<li>In Multichat click <strong>Install OBS auto-start</strong>. A folder opens with a file
+called <code>multichat-obs.lua</code>.</li>
+<li>In OBS: <strong>Tools</strong> → <strong>Scripts</strong> → click <strong>+</strong> → choose that file.</li>
+<li>Close OBS and open it again. Multichat starts by itself (look for the
+Multichat icon near the clock) and closes when you close OBS. If you opened
+Multichat yourself first, it stays open.</li>
+</ol>
+<p>If you move or reinstall Multichat, click the button again and add the new file.</p>
+<h2 id="go-live-uptime-and-stream-health">8. Go Live, uptime and stream health</h2>
+<ol>
+<li>In OBS: <strong>Tools</strong> → <strong>WebSocket Server Settings</strong> → tick <strong>Enable WebSocket
+server</strong> → <strong>Apply</strong>.</li>
+<li>Click <strong>Show Connect Info</strong> and copy the server password.</li>
+<li>In Multichat open <strong>OBS Docks</strong>, paste it under <strong>Control OBS from here</strong>,
+click <strong>Save and connect</strong>.</li>
+</ol>
+<p><strong>Go Live</strong> then starts and stops your OBS stream (it asks first). It streams to
+whatever OBS is already set up to stream to.</p>
+<h2 id="viewers-pictures-and-replying">9. Viewers, pictures and replying</h2>
+<ul>
+<li>Viewer numbers appear while you are live. A dash means a platform gave none.</li>
+<li>Chatters show their picture, or a letter if the platform gives none.</li>
+<li>The two-squares button at the top right opens the chat in its own small window.</li>
+<li>Type under the chat to send a message to one platform or all. <strong>Reply</strong> answers
+one person. Twitch and YouTube need no new sign-in. Each YouTube message uses
+part of a free daily allowance, roughly 150 to 200 messages a day.</li>
+<li>To pin a Twitch message, point at it, open <strong>Pin…</strong> and choose how long. The
+pinned message shows above the chat, with <strong>Unpin</strong>. A new pin replaces the old
+one. A moderator&#39;s pin can take up to 35 seconds to appear here. YouTube and Kick do not let apps pin.</li>
+<li><strong>Run ads</strong> on the dashboard starts an ad break right away on the platforms you
+tick. You must be live. Twitch allows it only for affiliates and partners, and
+YouTube and Kick only where ads are turned on for your channel. Kick ads are at
+most 90 seconds. If you signed in to Twitch before version 0.7.0, sign in once more.</li>
+<li>Kick needs one more step, only if you want to send there:<ol>
+<li>On <strong>Connections</strong> → <strong>Kick</strong>, open <strong>Sign in to send, moderate, run ads and
+change your title</strong> and click <strong>Open Kick and copy address</strong>.</li>
+<li>On Kick click <strong>Create new</strong>. The name must be unique and have no spaces. Paste the address under <strong>Redirect URL</strong> and
+tick the permissions Multichat lists. Click <strong>Create app</strong>.</li>
+<li>Copy the client ID and secret back into Multichat, click <strong>Sign in with
+Kick</strong> and approve.</li>
+</ol>
+</li>
+</ul>
+<h2 id="daily-use">Daily use</h2>
+<ul>
+<li>Closing the Multichat window keeps it running next to the clock (Multichat icon).</li>
+<li>With <strong>Start with OBS</strong> set up you do not need to open Multichat yourself.
+(Or tick <strong>Start Multichat when Windows starts</strong> to keep it always running.)</li>
+</ul>
+<h2 id="if-something-is-wrong">If something is wrong</h2>
+<ul>
+<li>Click <strong>Retry</strong> on the platform that shows a problem.</li>
+<li>Still stuck? <a href="https://github.com/POVY-code/multichat/issues">Report it</a> and say what you
+clicked and what you saw. The log helps: press Windows+R, type
+<code>%APPDATA%\multichat\logs</code> and press Enter. It contains no passwords, but it can contain
+channel names, so read <code>app.log</code> before you post any of it.</li>
+</ul>
+</main>
+  <footer><div class="wrap">
+    <span>Multichat is not made or endorsed by Twitch, YouTube, Kick, Rumble or OBS.</span>
+    <a href="privacy.html">Privacy</a><a href="https://github.com/POVY-code/multichat/issues">Help</a>
+  </div></footer>
+</body>
+</html>
