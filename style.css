@@ -62,10 +62,20 @@ footer span { margin-right: auto; }
 .doc h3 { margin: 32px 0 8px; }
 .doc li { margin: 6px 0; }
 .doc code { background: rgba(255, 255, 255, .1); padding: 2px 6px; border-radius: 6px; font-size: .9em; overflow-wrap: anywhere; }
+.donate { padding: 40px 0 80px; }
+.pays { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 420px)); gap: 20px; align-items: start; margin-bottom: 28px; }
+.tile.pay { grid-column: auto; }
+.pay h2 { font-size: 28px; margin-bottom: 8px; }
+.pay p { margin: 0 0 16px; }
+.pay p b, .pay code { color: var(--text); }
+.pay code { background: rgba(255, 255, 255, .1); padding: 3px 7px; border-radius: 6px; overflow-wrap: anywhere; }
+.pay img { border-radius: 12px; margin: 0 0 16px; }
+.phone { display: none; }
+@media (pointer: coarse) { .phone { display: inline-block; } }
 @media (max-width: 800px) {
   .split, .know { grid-template-columns: 1fr; gap: 32px; }
   .tile, .tile.wide { grid-column: 1 / -1; }
   section { padding: 48px 0; } .hero { padding: 36px 0 32px; }
 }
-@media (max-width: 480px) { table { min-width: 0; font-size: 14px; } th, td { padding: 12px 4px; } .top { gap: 16px; } .top nav { gap: 16px; font-size: 15px; } .top .name { font-size: 17px; } }
+@media (max-width: 480px) { table { min-width: 0; font-size: 14px; } th, td { padding: 12px 4px; } .top { flex-wrap: wrap; gap: 8px 16px; } .top nav { gap: 16px; font-size: 15px; } .top .name { font-size: 17px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
